@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#06101f" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FlexBeat" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="description" content="Entrenador rítmico de flexiones con carriles, sonido y contador." />
+  <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="%BASE_URL%icons/apple-touch-icon.png" />
+  <title>FlexBeat Pro</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none;
+      background: #06101f; color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      touch-action: manipulation;
+      -webkit-user-select: none; user-select: none;
+      -webkit-touch-callout: none; -webkit-text-size-adjust: 100%;
+    }
+    #root {
+      position: fixed; inset: 0;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right)
+               env(safe-area-inset-bottom) env(safe-area-inset-left);
+      background:
+        linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 14px 14px,
+        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 14px 14px,
+        radial-gradient(ellipse 120% 55% at 50% 22%, #1d66a8, #0b2442 55%, #06101f);
+    }
+    .boot { margin-top: 40vh; text-align: center; font-size: 1.25rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div id="root"><p class="boot">Cargando FlexBeat Pro…</p></div>
+  <noscript>Activa JavaScript para usar FlexBeat Pro.</noscript>
+  <script>
+    // Safari iOS ignora user-scalable=no: se bloquea el gesto de pellizco.
+    document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+  </script>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
